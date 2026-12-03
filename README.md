@@ -1,6 +1,10 @@
+
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="skin-case-tracker — A private, offline skin-case tracker built on the HHMS dashboard — history, habits, mapping and symptoms — with a 90-day pattern engine, from the book The Skin Is a Liar." width="100%">
+</p>
+<!-- visual:end -->
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
-
-
 
 <!-- shot:start -->
 
@@ -35,7 +39,6 @@ The companion app to the book <em>The Skin Is a Liar</em> by Dr. Sohil Momin. It
 ---
 
 <div align="center">
-
 
 <p>
 <a href="#-licence"><img src="docs/badges/copyright.svg" alt="Copyright: PolyForm Noncommercial 1.0.0" onerror="this.style.display='none'"></a>
