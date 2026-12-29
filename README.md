@@ -173,5 +173,5 @@ _The Skin Is a Liar: Stop Treating the Surface_.
 
 ```
 node test-node.js
-0 passed, 1 failed
+23 passed, 0 failed
 ```

@@ -11,13 +11,18 @@
 const { spawnSync } = require("child_process");
 const path = require("path");
 
-const SUITES = ["self-tests.js"];
+/* The page suite reads a page path; without one it looks for index.html at the repository root, which
+ * this repository does not have — its page is docs/play/index.html. */
+const SUITES = [["self-tests.js", ["docs/play/index.html"]]];
 let passed = 0, failed = 0, broke = 0;
 
-SUITES.forEach(function (name) {
-  const run = spawnSync(process.execPath, [path.join(__dirname, "tests", name)], { encoding: "utf8", timeout: 300000 });
+SUITES.forEach(function (entry) {
+  const name = entry[0];
+  const run = spawnSync(process.execPath, [path.join(__dirname, "tests", name)].concat(entry[1]), { encoding: "utf8", timeout: 300000 });
   const out = String(run.stdout || "") + String(run.stderr || "");
-  const re = /(\d+)\/(\d+) assertions passed/g;
+  /* The suite prints "23/23 passed" — a fraction, not the "N/M assertions passed" this runner looked
+   * for, so a green run counted 0. */
+  const re = /(\d+)\/(\d+) passed/g;
   let m;
   while ((m = re.exec(out))) { passed += Number(m[1]); failed += Number(m[2]) - Number(m[1]); }
   if (run.status !== 0) {
